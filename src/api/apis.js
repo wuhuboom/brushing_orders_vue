@@ -1,5 +1,6 @@
 // apis.js
 import { initAPI } from "@/api/index.js";
+import { parseCreateOrderResponse } from "@/utils/orderCreate";
 
 // 每个请求在调用时动态获取 axios 实例，保证 window.g 已加载
 const getApi = () => initAPI();
@@ -159,7 +160,10 @@ export const createOrder = (params) =>
     params,
     loading: false,
     showMsg: false,
-  });
+  }).then((response) => ({
+    ...response,
+    ...parseCreateOrderResponse(response),
+  }));
 
 export const submitOrder = (params) =>
   getApi().get(`/order/submitOrder/${params}`, {

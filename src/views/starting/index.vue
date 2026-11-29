@@ -175,7 +175,7 @@
                     <button
                         type="button"
                         class="algofy-start-btn"
-                        :disabled="!isBlindBoxReady"
+                        :disabled="!isBlindBoxReady || isCreatingOrder"
                         @click="handleClick"
                     >
                         {{ translateWithFallback("start", "Start") }} ({{
@@ -298,42 +298,11 @@
                 @submit="submitForm"
             />
 
-            <van-popup
-                v-model:show="showImg"
-                class="lucky-draw-van-popup"
-                overlay-class="lucky-draw-popup-overlay"
-                :style="{ background: 'transparent' }"
-            >
-                <div class="lucky-draw-popup" @click="closeImg">
-                    <img
-                        class="lucky-draw-popup__panel"
-                        src="@/static/images/popup-design/lucky-draw-panel.png"
-                        alt=""
-                    />
-                    <div class="lucky-draw-popup__content">
-                        <div class="lucky-draw-popup__title">
-                            <span
-                                v-for="(line, index) in luckyDrawTitleLines"
-                                :key="index"
-                            >
-                                {{ line }}
-                            </span>
-                        </div>
-                        <div class="lucky-draw-popup__desc">
-                            {{ $t("lucky_draw_desc_before") }}
-                            <span class="lucky-draw-popup__amount">
-                                {{ $t("lucky_draw_amount") }}
-                            </span>
-                        </div>
-                        <div class="lucky-draw-popup__claim">
-                            {{ $t("lucky_draw_claim_text") }}
-                        </div>
-                        <div class="lucky-draw-popup__disclaimer">
-                            {{ $t("lucky_draw_disclaimer") }}
-                        </div>
-                    </div>
-                </div>
-            </van-popup>
+            <BonusDialog
+                :show="bonusVisible"
+                :amount="bonusAmount"
+                @close="closeBonus"
+            />
         </div>
     </div>
 </template>
@@ -360,11 +329,12 @@ import { useRouter } from "vue-router";
 import { errorMessages } from "../../api/errorCodeMap";
 import MissionSubmissionPopup from "@/components/MissionSubmissionPopup.vue";
 import MissionGifLoadingScreen from "@/components/MissionGifLoadingScreen.vue";
+import BonusDialog from "@/components/BonusDialog.vue";
 import { formatCommissionRate } from "@/utils/commissionRate";
 
 const userStore = useUserStore();
 const router = useRouter();
-const { t, te, locale } = useI18n();
+const { t, te } = useI18n();
 
 const missionOpenLoadingSeconds = Number(
     import.meta.env.PROD
@@ -437,7 +407,6 @@ const startingVipIcons = {
     ).href,
 };
 let timer = null;
-let luckyDrawTimer = null;
 let missionOpeningTimer = null;
 let missionSubmitLoadingTimer = null;
 
@@ -446,7 +415,9 @@ const visibleGoodsSource = ref([]);
 const showMissionDialog = ref(false);
 const isMissionOpening = ref(false);
 const isMissionSubmitLoading = ref(false);
-const showImg = ref(false);
+const bonusVisible = ref(false);
+const bonusAmount = ref("");
+const isCreatingOrder = ref(false);
 const goods = ref({});
 const isMissionSubmitting = ref(false);
 
@@ -691,21 +662,6 @@ const missionOrderNoText = computed(
     () => goods.value?.orderNo || "202506157896541230123",
 );
 
-const luckyDrawTitleLines = computed(() => {
-    const title = t("lucky_draw_title");
-    if (!title) return [];
-    if (title.includes("\n")) {
-        return title
-            .split("\n")
-            .map((item) => item.trim())
-            .filter(Boolean);
-    }
-    if (locale.value === "en" || /Lucky Draw/i.test(title)) {
-        return ["You Have Won The", "Lucky Draw!"];
-    }
-    return [title];
-});
-
 const loadBlindBoxImage = async (src) => {
     return new Promise((resolve) => {
         if (!src) {
@@ -771,12 +727,8 @@ const handleClick = () => {
     doCreateOrder();
 };
 
-const closeImg = () => {
-    showImg.value = false;
-    if (luckyDrawTimer) {
-        clearTimeout(luckyDrawTimer);
-        luckyDrawTimer = null;
-    }
+const closeBonus = () => {
+    bonusVisible.value = false;
 };
 
 const closeMissionDialog = () => {
@@ -785,6 +737,8 @@ const closeMissionDialog = () => {
 };
 
 const doCreateOrder = () => {
+    if (isCreatingOrder.value) return;
+    isCreatingOrder.value = true;
     showLoadingToast({
         message: t("creating"),
         forbidClick: true,
@@ -794,6 +748,12 @@ const doCreateOrder = () => {
     createOrder()
         .then((res) => {
             closeToast();
+            if (isStartingPageUnmounted) return;
+            if (res.resultType === "BONUS") {
+                bonusAmount.value = res.data?.amount ?? "";
+                bonusVisible.value = true;
+                return;
+            }
             goods.value = res.data || {};
             if (!missionOpenGifLoadingEnabled) {
                 showMissionDialog.value = true;
@@ -810,20 +770,22 @@ const doCreateOrder = () => {
         })
         .catch((err) => {
             closeToast();
-            if (err.code == 2000) {
-                showImg.value = true;
-                if (luckyDrawTimer) clearTimeout(luckyDrawTimer);
-                luckyDrawTimer = setTimeout(() => {
-                    showImg.value = false;
-                    luckyDrawTimer = null;
-                }, 15000);
-            } else if (err.code == 909) {
+            if (isStartingPageUnmounted) return;
+            if ([2000, 2001].includes(Number(err?.code))) {
+                bonusAmount.value = err?.data?.amount ?? "";
+                bonusVisible.value = true;
+                return;
+            }
+            if (err.code == 909) {
                 showToast(
                     `User has filled in ${err.data} pieces of data. please contact Customer Service to apply for resetting account`,
                 );
             } else {
                 showToast(t(errorMessages[err.code] || "creation_failed"));
             }
+        })
+        .finally(() => {
+            isCreatingOrder.value = false;
         });
 };
 
@@ -902,7 +864,7 @@ onUnmounted(() => {
     isStartingPageUnmounted = true;
     blindBoxPreloadToken += 1;
     if (timer) clearTimeout(timer);
-    if (luckyDrawTimer) clearTimeout(luckyDrawTimer);
+    closeBonus();
     if (missionOpeningTimer) clearTimeout(missionOpeningTimer);
     if (missionSubmitLoadingTimer) clearTimeout(missionSubmitLoadingTimer);
 });
@@ -1756,97 +1718,6 @@ onMounted(() => {
     line-height: 1.5;
 }
 
-.lucky-draw-van-popup {
-    background: transparent;
-    overflow: visible;
-}
-
-:deep(.lucky-draw-popup-overlay) {
-    background: rgba(0, 0, 0, 0.55);
-}
-
-.lucky-draw-popup {
-    position: relative;
-    width: 286px;
-    text-align: center;
-}
-
-.lucky-draw-popup__panel {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.lucky-draw-popup__content {
-    position: absolute;
-    inset: 152px 20px 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow: hidden;
-}
-
-.lucky-draw-popup__title {
-    margin: 0;
-    max-width: 224px;
-    color: #ffffff;
-    font-size: 17px;
-    line-height: 1.28;
-    font-weight: 800;
-    letter-spacing: 0.01em;
-}
-
-.lucky-draw-popup__title span {
-    display: block;
-    font-family: Montserrat, Montserrat;
-    font-weight: 600;
-    font-size: 18px;
-    color: #ffffff;
-    text-align: center;
-    font-style: normal;
-    text-transform: none;
-}
-
-.lucky-draw-popup__desc,
-.lucky-draw-popup__claim,
-.lucky-draw-popup__disclaimer {
-    margin: 12px 0 0;
-    color: #ffffff;
-    font-size: 10.5px;
-    font-weight: 500;
-    word-break: break-word;
-}
-
-.lucky-draw-popup__desc {
-    max-width: 224px;
-
-    font-family: Montserrat, Montserrat;
-    font-size: 14px;
-    color: #ffffff;
-    line-height: 20px;
-    text-align: center;
-    font-style: normal;
-    text-transform: none;
-}
-
-.lucky-draw-popup__claim {
-    max-width: 218px;
-    margin-top: 12px;
-}
-
-.lucky-draw-popup__disclaimer {
-    max-width: 236px;
-    margin-top: 10px;
-    padding-bottom: 6px;
-    line-height: 1.25;
-}
-
-.lucky-draw-popup__amount {
-    font-weight: 600;
-    font-size: 14px;
-    color: #ffed12;
-}
-
 .mission-submission-van-popup {
     background: #edeef5;
 }
@@ -2178,22 +2049,6 @@ onMounted(() => {
     font-size: 17px;
     line-height: 1.45;
     text-align: center;
-}
-
-.lucky-draw-popup__content {
-    inset: 148px 24px 26px;
-}
-
-.lucky-draw-popup__title {
-    max-width: 218px;
-    font-size: 17px;
-    line-height: 1.2;
-}
-
-.lucky-draw-popup__disclaimer {
-    max-width: 218px;
-    margin-top: 12px;
-    line-height: 1.22;
 }
 
 /* starting top: remove fake status bar and keep compact header */
