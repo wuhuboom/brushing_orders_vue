@@ -529,6 +529,7 @@
   "address": "Address",
   "please_enter_wallet_name": "Please enter wallet name",
   "please_enter_network": "Please enter network",
+  "please_select_network": "請選擇網路",
   "please_enter_address": "Please enter address",
   "no_more": "No more",
   "all": "All",

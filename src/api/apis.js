@@ -247,6 +247,13 @@ export const getBankWallet = (params) =>
     showMsg: false,
   });
 
+export const getWithdrawalTypes = (params) =>
+  getApi().get("/account/withdrawal-types", {
+    params,
+    loading: false,
+    showMsg: true,
+  });
+
 export const withdrawalType = (params) =>
   getApi().get(`/account/withdrawalType`, {
     params,

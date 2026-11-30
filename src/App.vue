@@ -97,7 +97,13 @@ let routePathStack = [];
 let pendingRouteStackAction = null;
 let pendingScrollToTopTimer = null;
 
-const { locale } = useI18n();
+const { locale, availableLocales } = useI18n();
+const savedLocale = commonStore.lang;
+const initialLocale = availableLocales.includes(savedLocale)
+    ? savedLocale
+    : "en";
+if (savedLocale !== initialLocale) commonStore.updateLang(initialLocale);
+locale.value = initialLocale;
 const currentLang = useCurrentLang();
 console.log(currentLang.value);
 
@@ -447,8 +453,6 @@ watch(
     },
     { immediate: true },
 );
-
-if (commonStore.lang) locale.value = commonStore.lang;
 
 onMounted(() => {
     window.setTimeout(() => {

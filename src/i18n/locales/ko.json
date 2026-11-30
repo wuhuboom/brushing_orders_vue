@@ -91,6 +91,7 @@
   "address": "주소",
   "please_enter_wallet_name": "지갑 이름을 입력하세요",
   "please_enter_network": "네트워크를 입력하세요",
+  "please_select_network": "네트워크를 선택하세요",
   "please_enter_address": "주소를 입력하세요",
   "no_more": "더 이상 없음",
   "all": "전체",

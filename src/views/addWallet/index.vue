@@ -48,13 +48,33 @@
                     <div class="field-label">
                         <span>{{ $t("network") }}</span>
                     </div>
-                    <van-field
+                    <el-select
                         v-model="form.walletType"
-                        label=""
-                        :placeholder="$t('please_enter_network')"
-                        label-align="top"
-                        class="custom-field"
-                    />
+                        :aria-label="$t('network')"
+                        :disabled="networksLoading"
+                        :placeholder="$t('please_select_network')"
+                        :no-data-text="$t('no_data_available')"
+                        fit-input-width
+                        :show-arrow="false"
+                        popper-class="wallet-network-dropdown"
+                        class="network-select"
+                        :class="{ 'network-select--empty': !form.walletType }"
+                    >
+                        <el-option
+                            v-for="item in walletNetworks"
+                            :key="item.id"
+                            :label="item.typeName"
+                            :value="item.typeName"
+                        >
+                            <span>{{ item.typeName }}</span>
+                            <van-icon
+                                v-if="form.walletType === item.typeName"
+                                name="success"
+                                class="network-option-check"
+                                aria-hidden="true"
+                            />
+                        </el-option>
+                    </el-select>
                 </div>
 
                 <div class="field-group">
@@ -95,8 +115,8 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive } from "vue";
-import { addWalletBank, getBankWallet } from "../../api/apis";
+import { computed, onMounted, reactive, ref } from "vue";
+import { addWalletBank, getBankWallet, getWithdrawalTypes } from "../../api/apis";
 import { useI18n } from "vue-i18n";
 import { useRouter, useRoute } from "vue-router";
 import { showToast } from "@/util/message";
@@ -105,6 +125,8 @@ const router = useRouter();
 const route = useRoute();
 const { t } = useI18n();
 const routePathStackKey = "route-path-stack";
+const walletNetworks = ref([]);
+const networksLoading = ref(true);
 
 const form = reactive({
     name: "",
@@ -172,7 +194,7 @@ const submitForm = async () => {
     }
 
     if (!form.name) return showToast(t("please_enter_wallet_name"));
-    if (!form.walletType) return showToast(t("please_enter_network"));
+    if (!form.walletType) return showToast(t("please_select_network"));
     if (!form.walletAddress) return showToast(t("please_enter_wallet_address"));
 
     query.walletType = form.walletType;
@@ -196,7 +218,19 @@ const getgetBankWallet = async () => {
     form.walletType = res.data.walletType;
 };
 
+const loadWalletNetworks = async () => {
+    try {
+        const res = await getWithdrawalTypes({ type: 2 });
+        walletNetworks.value = res.data;
+    } catch {
+        // 请求错误由 API 拦截器提示。
+    } finally {
+        networksLoading.value = false;
+    }
+};
+
 onMounted(() => {
+    loadWalletNetworks();
     if (route.query.id) {
         getgetBankWallet();
     }
@@ -296,6 +330,82 @@ onMounted(() => {
 
 .payment-method-page :deep(.custom-field.van-cell) {
     padding: 0 16px;
+}
+
+.network-select {
+    width: 100%;
+    --el-select-input-focus-border-color: var(--material-blue);
+}
+
+.network-select :deep(.el-select__wrapper) {
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px #d7dfef inset;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.network-select :deep(.el-select__wrapper.is-hovering) {
+    box-shadow: 0 0 0 1px #b6c6ed inset;
+}
+
+.network-select :deep(.el-select__wrapper.is-focused) {
+    box-shadow: 0 0 0 1px var(--material-blue) inset,
+        0 0 0 3px rgba(37, 86, 244, 0.08);
+}
+
+.network-select :deep(.el-select__placeholder) {
+    color: #111827;
+}
+
+.network-select--empty :deep(.el-select__placeholder),
+.network-select :deep(.el-select__caret) {
+    color: #9aa3b2;
+}
+
+:global(.wallet-network-dropdown.el-popper) {
+    border: 1px solid #d7dfef;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(30, 56, 115, 0.12);
+    overflow: hidden;
+}
+
+:global(.wallet-network-dropdown .el-select-dropdown__list) {
+    padding: 6px;
+}
+
+:global(.wallet-network-dropdown .el-select-dropdown__item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    color: #111827;
+    font-size: 15px;
+    line-height: 22px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:global(.wallet-network-dropdown .el-select-dropdown__item.is-hovering) {
+    background: #f3f6ff;
+}
+
+:global(.wallet-network-dropdown .el-select-dropdown__item.is-selected) {
+    background: var(--material-blue-soft);
+    color: var(--material-blue);
+    font-weight: 600;
+}
+
+.network-option-check {
+    flex-shrink: 0;
+    font-size: 18px;
 }
 
 .payment-method-page :deep(.custom-field .van-field__body),

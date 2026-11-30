@@ -89,6 +89,7 @@
   "address": "Adresse",
   "please_enter_wallet_name": "Veuillez entrer le nom du portefeuille",
   "please_enter_network": "Veuillez entrer le réseau",
+  "please_select_network": "Veuillez sélectionner le réseau",
   "please_enter_address": "Veuillez entrer l'adresse",
   "no_more": "Plus rien",
   "all": "Tout",

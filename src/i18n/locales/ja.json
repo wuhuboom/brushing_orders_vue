@@ -89,6 +89,7 @@
   "address": "アドレス",
   "please_enter_wallet_name": "ウォレット名を入力してください",
   "please_enter_network": "ネットワークを入力してください",
+  "please_select_network": "ネットワークを選択してください",
   "please_enter_address": "アドレスを入力してください",
   "no_more": "これ以上ありません",
   "all": "すべて",
