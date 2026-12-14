@@ -8,7 +8,7 @@
           alt=""
         />
         <p class="text-base text-center py-4 lg:w-[345px] lg:mx-auto">
-          {{ $t("das.dmk.serviceLead") }}
+
         </p>
         <div
           class="w-full lg:w-[400px] uppercase lg:mx-auto rounded-full cursor-pointer mt-8 py-3 bg-[var(--main-color)] text-black text-base text-center"
