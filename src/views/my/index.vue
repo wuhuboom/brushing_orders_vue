@@ -7,7 +7,7 @@
           <div class="nsg-profile-copy">
             <div class="nsg-profile-name-row">
               <strong>{{ displayName }}</strong>
-              <span>{{ pcLevelName }}</span>
+              <!-- <span>{{ pcLevelName }}</span> -->
             </div>
             <div class="nsg-profile-invite">
               {{ $t("das.dmk.invitationCode") }}:
@@ -19,7 +19,7 @@
           </div>
         </div>
         <div class="nsg-profile-level-emblem" :aria-label="pcLevelName">
-          <img src="/nsg16/profile-emblem.png" alt="" /><b>{{ pcLevelName }}</b>
+          <!-- <img src="/nsg16/profile-emblem.png" alt="" /><b>{{ pcLevelName }}</b> -->
         </div>
       </div>
 
@@ -36,7 +36,7 @@
       <div class="nsg-profile-stats">
         <div class="nsg-profile-stat"><img src="/nsg16/profile-wallet.png" alt="" /><div><p>{{ $t("das.dmk.walletAmount") }}</p><p>{{ money(userInfo.totalBalance ?? userInfo.balance) }} <small>{{ $t("das.dmk.currencyUsd") }}</small></p></div></div>
         <div class="nsg-profile-stat"><img src="/nsg16/profile-pending.png" alt="" /><div><p>{{ $t("das.dmk.pendingAmount") }}</p><p>{{ money(pcPendingAmount) }} <small>{{ $t("das.dmk.currencyUsd") }}</small></p></div></div>
-        <div class="nsg-profile-stat"><img src="/nsg16/profile-bonus.png" alt="" /><div><p>{{ $t("das.dmk.anniversaryBonus") }}</p><p>{{ money(pcAnniversaryBonus) }} <small>{{ $t("das.dmk.currencyUsd") }}</small></p></div></div>
+        <!-- <div class="nsg-profile-stat"><img src="/nsg16/profile-bonus.png" alt="" /><div><p>{{ $t("das.dmk.anniversaryBonus") }}</p><p>{{ money(pcAnniversaryBonus) }} <small>{{ $t("das.dmk.currencyUsd") }}</small></p></div></div> -->
         <div class="nsg-profile-stat nsg-profile-stat--commission"><img src="/nsg16/profile-commission.png" alt="" /><div><p>{{ $t("das.dmk.commission") }}</p><p>{{ money(userInfo.commission) }} <small>{{ $t("das.dmk.currencyUsd") }}</small></p></div></div>
       </div>
     </div>
