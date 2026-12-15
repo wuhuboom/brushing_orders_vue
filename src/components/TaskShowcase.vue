@@ -37,10 +37,10 @@ defineProps({ tiles: Boolean, framed: Boolean });
 const swipe = ref(null);
 const active = ref(1);
 const images = [
-  "/poetic/task-earphones.png",
-  "/poetic/task-laptop.png",
-  "/poetic/task-phone.png",
-  "/poetic/task-camera.png",
+  "/design500/ui/task-earphones.png",
+  "/design500/ui/task-laptop.png",
+  "/design500/ui/task-phone.png",
+  "/design500/ui/task-camera.png",
 ];
 const repeatedImages = Array(5).fill(images).flat();
 const centerStart = images.length * 2;

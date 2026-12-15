@@ -5,7 +5,7 @@
       <div class="psy-contact-hero">
         <img
           class="contact-design-hero"
-          src="/psybir/support-hero.png"
+          src="/design500/ui/support-hero.png"
           alt=""
         />
         <div class="psy-contact-hero-copy">

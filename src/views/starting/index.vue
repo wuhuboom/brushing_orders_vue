@@ -77,25 +77,6 @@
                 <p>{{ $t("das.started.frozenHint") }}</p>
               </article>
             </div>
-            <div class="starting-summary__divider"></div>
-            <div
-              class="starting-summary__bonus"
-              v-show="specialBonusAmount !== 0"
-            >
-              <h3>{{ $t("das.started.pendingAmount") }}</h3>
-              <strong
-                >{{ money(specialBonusAmount, "0.00") }}
-                <small>USD</small></strong
-              >
-              <button
-                v-if="specialBonusAmount !== 0"
-                class="starting-summary__claim"
-                type="button"
-                @click="openBonusContact"
-              >
-                {{ $t("das.started.claimReward") }}
-              </button>
-            </div>
           </section>
         </div>
       </section>
@@ -188,10 +169,6 @@ const tradeInfo = ref({});
 const orderCount = ref(40);
 const bonusVisible = ref(false);
 const bonusAmount = ref(0);
-const specialBonusAmount = computed(() => {
-  const amount = Number(bonusAmount.value);
-  return Number.isFinite(amount) && amount !== 0 ? -Math.abs(amount) : 0;
-});
 const creatingOrder = ref(false);
 let pageAlive = false;
 const currentLevel = computed(
@@ -331,7 +308,6 @@ onMounted(async () => {
   if (!pageAlive) return;
   if (userResult.status === "fulfilled") {
     userInfo.value = userResult.value.data || {};
-    bonusAmount.value = userInfo.value.pendingBonusAmount ?? 0;
     levelIconFailed.value = false;
     orderCount.value = userResult.value.data?.userLevel?.orderCount || 40;
   }

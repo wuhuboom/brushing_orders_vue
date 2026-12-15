@@ -20,7 +20,7 @@
           alt="500 Designs"
         />
       </div>
-      <img class="psy-auth-profile" src="/poetic/guest.png" alt="" />
+      <img class="psy-auth-profile" src="/design500/ui/guest.png" alt="" />
     </header>
     <form
       class="auth-form fp-auth__content fp-auth__form"

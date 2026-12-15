@@ -3,7 +3,7 @@
     <header class="or-card__head">
       <div class="or-card__date">
         <img src="/design500/clock.png" alt="" />
-        <time>{{ formatDate(item.createTime) }}</time>
+        <time>{{ formatTime(item.createTimeTimestamp) }}</time>
       </div>
       <span :class="['or-card__status', statusClass(item.status)]">{{
         statusText(item.status)
@@ -72,10 +72,6 @@ const money = (value) =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-const formatDate = (value) =>
-  value === undefined || value === null || value === ""
-    ? "—"
-    : formatTime(value);
 const isPending = (status) => String(status) === "1";
 const statusKey = (status) =>
   String(status) === "0"

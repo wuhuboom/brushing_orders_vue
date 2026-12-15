@@ -164,7 +164,7 @@ body,
   height: 38px;
   padding: 0;
   font-size: 0;
-  background: url("/poetic/support.png") center/contain no-repeat;
+  background: url("/design500/ui/support.png") center/contain no-repeat;
   border-radius: 10px;
 }
 #router-view:has(.poetic-navigation) .das-header__actions {
@@ -270,13 +270,13 @@ body,
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: url("/poetic/menu.png") center/contain no-repeat;
+  background: url("/design500/ui/menu.png") center/contain no-repeat;
 }
 #router-view .poetic-navigation .poetic-navigation-toggle::-webkit-details-marker {
   display: none;
 }
 #router-view .poetic-navigation[data-open="true"] .poetic-navigation-toggle {
-  background-image: url("/poetic/menu-close.png");
+  background-image: url("/design500/ui/menu-close.png");
 }
 #router-view .poetic-navigation .das-footer {
   position: absolute;
@@ -345,7 +345,7 @@ body,
   display: block;
   width: 44px;
   height: 44px;
-  background: url("/poetic/footer-mark.png") center/contain no-repeat;
+  background: url("/design500/ui/footer-mark.png") center/contain no-repeat;
 }
 #router-view .das-page-copyright,
 #router-view .vip-levels-footer,
@@ -365,7 +365,7 @@ body,
 
 /* Authentication: building hero, compact white form and purple controls. */
 #router-view.fp-auth {
-  background: var(--poetic-paper) url("/poetic/auth-building.png") center
+  background: var(--poetic-paper) url("/design500/ui/auth-building.png") center
     63px/100% auto no-repeat;
 }
 #router-view .auth-top,
@@ -719,7 +719,7 @@ body,
   align-items: center;
 }
 #router-view .psy-welcome-header > img {
-  content: url("/poetic/logo.png");
+  content: url("/design500/ui/logo.png");
   width: 88px;
   height: auto;
 }
@@ -887,7 +887,7 @@ body,
   flex: 0 0 15px;
   height: 15px;
   background: currentColor;
-  mask: url("/poetic/vip-badge.png") center / contain no-repeat;
+  mask: url("/design500/ui/vip-badge.png") center / contain no-repeat;
 }
 #router-view .profile-card__vip strong {
   font-weight: 600;
@@ -934,7 +934,7 @@ body,
 #router-view .poetic-profile-balance {
   margin: 20px 0;
   border-radius: 8px;
-  background: #050505 url("/poetic/profile-balance.png") center/cover no-repeat;
+  background: #050505 url("/design500/ui/profile-balance.png") center/cover no-repeat;
   color: #fff;
   padding: 26px 20px 20px;
 }
@@ -1035,7 +1035,7 @@ body,
   content: "";
   width: 16px;
   height: 19px;
-  background: url("/poetic/credit.png") center/contain no-repeat;
+  background: url("/design500/ui/credit.png") center/contain no-repeat;
 }
 #router-view .profile-credit > strong {
   grid-column: 2;
@@ -1164,7 +1164,7 @@ body,
 #router-view .account-info-action i {
   width: 25px;
   height: 25px;
-  background: url("/poetic/key.png") center/contain no-repeat;
+  background: url("/design500/ui/key.png") center/contain no-repeat;
 }
 #router-view .poetic-security-banner {
   display: flex;
@@ -1174,7 +1174,7 @@ body,
   padding: 23px 20px;
   min-height: 88px;
   border-radius: 9px;
-  background: #171721 url("/poetic/security-banner.png") center/cover no-repeat;
+  background: #171721 url("/design500/ui/security-banner.png") center/cover no-repeat;
   color: #fff;
 }
 #router-view .poetic-security-banner > img {
@@ -1267,7 +1267,7 @@ body,
 #router-view .withdraw-balance-card {
   position: relative;
   padding: 27px 24px 20px;
-  background: #111017 url("/poetic/task-balance.png") center/cover no-repeat;
+  background: #111017 url("/design500/ui/task-balance.png") center/cover no-repeat;
   border-radius: 9px;
   color: #fff;
 }
@@ -1287,7 +1287,7 @@ body,
 #router-view .withdraw-history img {
   width: 28px;
   height: 28px;
-  content: url("/poetic/history.png");
+  content: url("/design500/ui/history.png");
 }
 #router-view .withdraw-history span {
   display: none;
@@ -1426,7 +1426,7 @@ body,
 }
 #router-view .recharge-balance-card--available {
   position: relative;
-  background: #111 url("/poetic/deposit-balance.png") center/cover no-repeat;
+  background: #111 url("/design500/ui/deposit-balance.png") center/cover no-repeat;
   border-radius: 9px;
   color: #fff;
   padding: 27px 23px;
@@ -1943,7 +1943,7 @@ body,
 #router-view .psy-start-history img {
   width: 18px;
   height: 18px;
-  content: url("/poetic/history-purple.png");
+  content: url("/design500/ui/history-purple.png");
 }
 #router-view .psy-start-history > b {
   display: none;
@@ -1951,7 +1951,7 @@ body,
 #router-view .poetic-task-balance {
   position: relative;
   color: #fff;
-  background: #121118 url("/poetic/task-balance.png") center/cover no-repeat;
+  background: #121118 url("/design500/ui/task-balance.png") center/cover no-repeat;
   border-radius: 8px;
   padding: 25px 23px 20px;
 }
@@ -2622,7 +2622,7 @@ body,
   color: #a69caf;
 }
 #router-view.contact-page {
-  background: #f0eee7 url("/poetic/contact-background.png") center top/100% auto
+  background: #f0eee7 url("/design500/ui/contact-background.png") center top/100% auto
     no-repeat;
 }
 #router-view .contact-design-body {
@@ -2817,7 +2817,7 @@ body,
   height: 50px;
   margin: 0 auto 20px;
   font-size: 0;
-  background: url("/poetic/error.png") center/contain no-repeat;
+  background: url("/design500/ui/error.png") center/contain no-repeat;
 }
 .status-dialog h2 {
   font-size: 18px;
@@ -2972,7 +2972,7 @@ body,
   width: 48px;
   height: 48px;
   margin: 0 auto 20px;
-  background: url("/poetic/logout-dialog.png") center/contain no-repeat;
+  background: url("/design500/ui/logout-dialog.png") center/contain no-repeat;
 }
 .profile-logout-modal__sheet h2 {
   font-size: 20px;
@@ -3256,16 +3256,16 @@ body,
   background: #26272c center/cover no-repeat;
 }
 #router-view .task-showcase__card:nth-child(1) {
-  background-image: url("/poetic/task-laptop.png");
+  background-image: url("/design500/ui/task-laptop.png");
 }
 #router-view .task-showcase__card:nth-child(2) {
-  background-image: url("/poetic/task-camera.png");
+  background-image: url("/design500/ui/task-camera.png");
 }
 #router-view .task-showcase__card:nth-child(3) {
-  background-image: url("/poetic/task-phone.png");
+  background-image: url("/design500/ui/task-phone.png");
 }
 #router-view .task-showcase__card:nth-child(4) {
-  background-image: url("/poetic/task-earphones.png");
+  background-image: url("/design500/ui/task-earphones.png");
 }
 #router-view .task-showcase__card canvas {
   opacity: 0;
@@ -3285,19 +3285,19 @@ body,
   font-size: 9px;
 }
 #router-view .vip-levels-card {
-  background: #171620 url("/poetic/vip-card-1.png") center/cover no-repeat;
+  background: #171620 url("/design500/ui/vip-card-1.png") center/cover no-repeat;
 }
 #router-view .vip-levels-card:nth-of-type(2) {
-  background-image: url("/poetic/vip-card-2.png");
+  background-image: url("/design500/ui/vip-card-2.png");
 }
 #router-view .vip-levels-card:nth-of-type(3) {
-  background-image: url("/poetic/vip-card-3.png");
+  background-image: url("/design500/ui/vip-card-3.png");
 }
 #router-view .vip-levels-card:nth-of-type(4) {
-  background-image: url("/poetic/vip-card-4.png");
+  background-image: url("/design500/ui/vip-card-4.png");
 }
 #router-view .vip-levels-card:nth-of-type(5) {
-  background-image: url("/poetic/vip-card-5.png");
+  background-image: url("/design500/ui/vip-card-5.png");
 }
 #router-view .fp-auth__field > span {
   line-height: 18px;
@@ -3722,33 +3722,33 @@ body,
   padding: 23px 21px 20px;
   border: 1px solid #2c3834;
   border-radius: 7px;
-  background: #121316 url("/poetic/vip-card-1.png") center/cover no-repeat;
+  background: #121316 url("/design500/ui/vip-card-1.png") center/cover no-repeat;
   scroll-margin-top: 80px;
 }
 #router-view .vip-levels-card:nth-of-type(2) {
   --tier-accent: #70c5ef;
   --tier-cta-start: #3daeed;
   --tier-cta-end: #6ac4f1;
-  background-image: url("/poetic/vip-card-2.png");
+  background-image: url("/design500/ui/vip-card-2.png");
   border-color: #28384e;
 }
 #router-view .vip-levels-card:nth-of-type(3) {
   --tier-accent: #d19bf4;
   --tier-cta-start: #b873f2;
   --tier-cta-end: #ed98f6;
-  background-image: url("/poetic/vip-card-3.png");
+  background-image: url("/design500/ui/vip-card-3.png");
   border-color: #4c315b;
 }
 #router-view .vip-levels-card:nth-of-type(4) {
   --tier-accent: #f5ca49;
   --tier-cta-start: #f5c029;
   --tier-cta-end: #fff38a;
-  background-image: url("/poetic/vip-card-4.png");
+  background-image: url("/design500/ui/vip-card-4.png");
   border-color: #53401d;
 }
 #router-view .vip-levels-card:nth-of-type(5) {
   --tier-accent: #78e4c5;
-  background-image: url("/poetic/vip-card-5.png");
+  background-image: url("/design500/ui/vip-card-5.png");
   border-color: #204a3c;
 }
 #router-view .poetic-vip-card-head {

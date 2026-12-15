@@ -59,7 +59,7 @@ watch([() => userStore.token, () => userStore.userInfo?.avatar], () => {
   avatarFailed.value = false;
 });
 const headerAvatar = computed(() => {
-  if (!userStore.token) return "/poetic/guest.png";
+  if (!userStore.token) return "/design500/ui/guest.png";
   if (!avatarFailed.value) {
     const url = resolveProfileImageUrl(
       userStore.userInfo?.avatar,

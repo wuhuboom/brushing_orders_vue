@@ -75,7 +75,7 @@
             <small>
               {{ $t("das.deposit.reference") }}
               {{ item.orderNumber || item.id }} </small
-            ><small>{{ date(item.createTime) }}</small>
+            ><small>{{ formatTime(item.createTimeTimestamp) }}</small>
           </div>
           <div class="recharge-log-info">
             <strong>+ {{ money(item.receivedAmount || item.amount) }}</strong>
@@ -94,6 +94,7 @@ import ReferenceLoading from "@/components/ReferenceLoading.vue";
 import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import { getDeposit, getOrderInfos, userGetInfo } from "@/api/apis";
+import { formatTime } from "@/util/times";
 import DasPageHeader from "@/components/DasPageHeader.vue";
 import OrderCard from "@/components/OrderCard.vue";
 import { safePush } from "@/utils/navigation";
@@ -109,10 +110,6 @@ const money = (v) =>
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }),
-  date = (v) =>
-    String(v || "")
-      .slice(0, 19)
-      .replace("T", " | "),
   contact = () => safePush(router, "/contact"),
   openTransactions = () => safePush(router, "/transactionActivity"),
   load = async () => {

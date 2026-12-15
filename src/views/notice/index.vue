@@ -29,7 +29,7 @@
           ><span class="an-card__body"
             ><span class="bp-notification-card__head">
               <b>{{ item.noticeTitle || item.title }}</b>
-              <time>{{ relativeDate(item.createTime) }}</time>
+              <time>{{ formatTime(item.createTimeTimestamp) }}</time>
             </span>
             <span
               class="bp-notification-card__content"
@@ -48,6 +48,7 @@ import { reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import { safePush } from "@/utils/navigation";
 import { getNoticeList } from "@/api/apis";
+import { formatTime } from "@/util/times";
 import DasPageHeader from "@/components/DasPageHeader.vue";
 import ReferenceLoading from "@/components/ReferenceLoading.vue";
 const router = useRouter(),
@@ -55,10 +56,6 @@ const router = useRouter(),
   loading = ref(false),
   finished = ref(false),
   q = reactive({ pageNum: 1, pageSize: 10 });
-const relativeDate = (v) =>
-  String(v || "")
-    .replace("T", " ")
-    .slice(0, 16);
 const load = async () => {
   if (finished.value) return;
   loading.value = true;

@@ -54,7 +54,7 @@
                 ><strong>- ${{ money(item.netAmount || item.amount) }}</strong
                 ><small>USD</small></span
               >
-              <time>{{ date(item.createTime) }}</time>
+              <time>{{ formatTime(item.createTimeTimestamp) }}</time>
             </div>
           </div>
           <p v-if="String(item.status) === '3' && rejectionReason(item)">
@@ -73,6 +73,7 @@
 import ReferenceLoading from "@/components/ReferenceLoading.vue";
 import { reactive, ref } from "vue";
 import { getWithdrawals } from "@/api/apis";
+import { formatTime } from "@/util/times";
 import DasPageHeader from "@/components/DasPageHeader.vue";
 const tabs = [
     { status: "2", label: "das.withdraw.successful" },
@@ -89,10 +90,6 @@ const money = (v) =>
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }),
-  date = (v) =>
-    String(v || "")
-      .slice(0, 19)
-      .replace("T", " | "),
   statusLabel = (s) =>
     String(s) === "2"
       ? "das.withdraw.successful"

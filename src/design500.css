@@ -2043,10 +2043,10 @@ body,
   height: 100%;
   border: 1px solid #292929;
   border-radius: 10px;
-  background: #191919 url("/poetic/task-earphones.png") center/cover no-repeat;
+  background: #191919 url("/design500/ui/task-earphones.png") center/cover no-repeat;
 }
 #app #router-view.starting-page .task-showcase__card:nth-child(2) {
-  background-image: url("/poetic/task-phone.png");
+  background-image: url("/design500/ui/task-phone.png");
 }
 #app #router-view .poetic-showcase-dots {
   gap: 4px;
@@ -3548,7 +3548,7 @@ body,
   order: 1;
 }
 #app #router-view.starting-page .task-showcase__card:nth-child(3) {
-  background-image: url("/poetic/task-camera.png");
+  background-image: url("/design500/ui/task-camera.png");
 }
 .van-dialog.bonus-dialog {
   width: min(78vw, 330px) !important;

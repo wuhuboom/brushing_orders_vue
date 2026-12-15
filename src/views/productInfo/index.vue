@@ -5,8 +5,8 @@
       <div class="design-order-backdrop__bar"></div>
       <div class="design-order-backdrop__balance"></div>
       <div class="design-order-backdrop__products">
-        <img src="/poetic/task-laptop.png" alt="" /><img
-          src="/poetic/task-phone.png"
+        <img src="/design500/ui/task-laptop.png" alt="" /><img
+          src="/design500/ui/task-phone.png"
           alt=""
         />
       </div>
@@ -18,7 +18,8 @@
           <div>
             <h1>{{ $t("das.product.orderDetails") }}</h1>
             <p>
-              {{ $t("das.product.creationTime") }}: {{ formattedCreateTime }}
+              {{ $t("das.product.creationTime") }}:
+              <time class="inline-block">{{ formattedCreateTime }}</time>
             </p>
           </div>
           <button
@@ -185,7 +186,7 @@ const reviewCount = computed(
     "",
 );
 const formattedCreateTime = computed(() =>
-  order.value.createTime ? formatTime(order.value.createTime) : "—",
+  formatTime(order.value.createTimeTimestamp),
 );
 const canSubmit = computed(() => {
   const status = order.value.status;
