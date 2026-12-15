@@ -10,7 +10,11 @@
     <link rel="preload" href="<%= BASE_URL %>design500/assets/HelveticaNeueLTStd_Md-s.p.3bp2knlgs373i.woff2" as="font" crossorigin type="font/woff2" />
     <link rel="preload" href="<%= BASE_URL %>design500/assets/HelveticaNeueLTStd_Roman-s.p.33eh_tfzqzilk.woff2" as="font" crossorigin type="font/woff2" />
     <link rel="preload" href="<%= BASE_URL %>design500/assets/hero.webp" as="image" fetchpriority="high" />
-    <script src="<%= BASE_URL %>config.js"></script>
+    <script>
+      document.write(
+        '<script src="<%= BASE_URL %>config.js?t=' + Date.now() + '"><\/script>',
+      );
+    </script>
     <script src="<%= BASE_URL %>redirect.js"></script>
     <title>500 Designs | Award-Winning Web Design and Branding Agency</title>
   </head>
