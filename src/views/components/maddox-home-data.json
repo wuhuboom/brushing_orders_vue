@@ -1,0 +1,54 @@
+{
+  "sites": [
+    {
+      "key": "scoops",
+      "name": "Wilmore Scoops & Slices",
+      "place": "Wilmore, KY",
+      "host": "wilmorescoopsandslices.com"
+    },
+    {
+      "key": "mccoy",
+      "name": "McCoy-Tirey Masonry",
+      "place": "Nicholasville, KY",
+      "host": "mccoytirey.com"
+    },
+    {
+      "key": "bluecollar",
+      "name": "Blue Collar Concrete Coatings",
+      "place": "Winchester, KY",
+      "host": "bluecollarconcretecoatins.com"
+    },
+    {
+      "key": "conrads",
+      "name": "Conrad's Outdoor Solutions",
+      "place": "Imperial, PA",
+      "host": "conradsllc.com"
+    },
+    {
+      "key": "garcia",
+      "name": "Garcia & Son Construction",
+      "place": "Nicholasville, KY",
+      "host": "garciaandsonconstruction.com"
+    },
+    {
+      "key": "heybro",
+      "name": "Hey Bro Club",
+      "place": "Faith-driven ministry",
+      "host": "heybroclub.com"
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Jacob Tipton",
+      "text": "MaddoxSitesCo built us a beautiful website that actually brings in new customers. Best investment we made for our business."
+    },
+    {
+      "name": "Braxton Pittman",
+      "text": "Professional, fast, and affordable. They understood exactly what we needed and delivered beyond our expectations."
+    },
+    {
+      "name": "Kiley Hughbanks",
+      "text": "The whole team was amazing to work with. Our new website looks incredible and has helped grow our local presence."
+    }
+  ]
+}

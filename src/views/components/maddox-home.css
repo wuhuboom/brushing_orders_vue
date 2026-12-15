@@ -1,0 +1,2322 @@
+@import url("/maddox-home/fonts.css");
+#app #router-view.das-page .maddox-home {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --ms-header-h: 0px;
+  font: 16px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: #4a3b2f;
+  background: #fbf8f2;
+  overflow-x: clip;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  :is(h1, h2, h3, h4, p, blockquote, figure) {
+  margin: 0;
+}
+#app #router-view.das-page .maddox-home :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+#app #router-view.das-page .maddox-home :is(ol, ul) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#app #router-view.das-page .maddox-home :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+#app #router-view.das-page .maddox-home :is(img, svg) {
+  display: block;
+  vertical-align: middle;
+}
+#app #router-view.das-page .maddox-home img {
+  max-width: 100%;
+  height: auto;
+}
+#app #router-view.das-page .maddox-home a {
+  color: inherit;
+  text-decoration: inherit;
+}
+#app #router-view.das-page .maddox-home summary {
+  line-height: inherit;
+}
+#app #router-view.das-page .maddox-home .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@font-face {
+  font-family: Playfair Fallback;
+  src: local("Times New Roman"), local("Liberation Serif"), local("Times");
+  size-adjust: 113.16%;
+  ascent-override: 95.62%;
+  descent-override: 22.18%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: Manrope Fallback;
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 100%;
+  ascent-override: 106.61%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes enter {
+  0% {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1)
+      )
+      rotate(var(--tw-enter-rotate, 0));
+  }
+}
+@keyframes exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(
+        var(--tw-exit-translate-x, 0),
+        var(--tw-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1)
+      )
+      rotate(var(--tw-exit-rotate, 0));
+  }
+}
+#app #router-view.das-page .maddox-home {
+  --ms-ink: #23291c;
+  --ms-olive: #3d4a2f;
+  --ms-olive-2: #4f5f3c;
+  --ms-sage: #8b9d83;
+  --ms-sage-soft: #e6ebdf;
+  --ms-gold: #d4a574;
+  --ms-gold-ink: #94683a;
+  --ms-gold-soft: #f3e4cf;
+  --ms-paper: #fbf8f2;
+  --ms-cream: #f5f1e8;
+  --ms-sand: #ece4d4;
+  --ms-brown: #5c4636;
+  --ms-text: #4a3b2f;
+  --ms-muted: #6b5848;
+  --ms-line: rgba(61, 74, 47, 0.14);
+  --ms-line-strong: rgba(61, 74, 47, 0.24);
+  --ms-shadow-sm:
+    0 1px 2px rgba(35, 41, 28, 0.06), 0 2px 8px rgba(35, 41, 28, 0.04);
+  --ms-shadow-md:
+    0 12px 32px -12px rgba(35, 41, 28, 0.18), 0 2px 6px rgba(35, 41, 28, 0.05);
+  --ms-shadow-lg:
+    0 40px 80px -30px rgba(35, 41, 28, 0.35),
+    0 12px 24px -12px rgba(35, 41, 28, 0.15);
+  --ms-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ms-ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+  --ms-radius: 20px;
+  --ms-header-h: 76px;
+}
+#app #router-view.das-page .maddox-home .ms-page {
+  background: var(--ms-paper);
+  color: var(--ms-text);
+}
+#app #router-view.das-page .maddox-home .ms-wrap {
+  width: 100%;
+  max-width: 1216px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4cqw, 40px);
+}
+#app #router-view.das-page .maddox-home .ms-wrap--narrow {
+  max-width: 832px;
+}
+#app #router-view.das-page .maddox-home .ms-section {
+  position: relative;
+  padding-block: clamp(80px, 11cqw, 144px);
+}
+#app #router-view.das-page .maddox-home .ms-section--tight {
+  padding-block: clamp(56px, 7cqw, 88px);
+}
+#app #router-view.das-page .maddox-home .ms-grain {
+  position: relative;
+  isolation: isolate;
+}
+#app #router-view.das-page .maddox-home .ms-grain:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#app #router-view.das-page .maddox-home .ms-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ms-gold-ink);
+}
+#app #router-view.das-page .maddox-home .ms-eyebrow:before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+#app #router-view.das-page .maddox-home .ms-eyebrow--center:after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+#app #router-view.das-page .maddox-home .ms-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--ms-ink);
+  font-size: clamp(44px, 6.1cqw, 86.4px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+#app #router-view.das-page .maddox-home .ms-h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--ms-ink);
+  font-size: clamp(33.6px, 4.6cqw, 57.6px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+#app #router-view.das-page .maddox-home .ms-h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ms-ink);
+  font-size: clamp(21.6px, 2cqw, 25.6px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+#app #router-view.das-page .maddox-home .ms-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ms-olive-2);
+}
+#app #router-view.das-page .maddox-home .ms-gold-italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ms-gold-ink);
+}
+#app #router-view.das-page .maddox-home .ms-lead {
+  font-size: clamp(17.2px, 1.4cqw, 20px);
+  line-height: 1.7;
+  color: var(--ms-text);
+  max-width: 576px;
+}
+#app #router-view.das-page .maddox-home .ms-body {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ms-text);
+}
+#app #router-view.das-page .maddox-home .ms-muted {
+  color: var(--ms-muted);
+}
+#app #router-view.das-page .maddox-home .ms-btn {
+  --bg: var(--ms-olive);
+  --fg: #fbf8f2;
+  --bd: var(--ms-olive);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10.4px;
+  min-height: 52px;
+  padding: 0 25.6px;
+  border-radius: 999px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15.6px;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    transform 0.45s var(--ms-ease),
+    box-shadow 0.45s var(--ms-ease),
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+  box-shadow:
+    0 1px #ffffff1f inset,
+    0 10px 24px -14px #23291c8c;
+}
+#app #router-view.das-page .maddox-home .ms-btn:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ms-ink);
+  transform: translate(-101%);
+  transition: transform 0.55s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px #ffffff1f inset,
+    0 18px 34px -16px #23291c99;
+}
+#app #router-view.das-page .maddox-home .ms-btn:hover:before {
+  transform: translate(0);
+}
+#app #router-view.das-page .maddox-home .ms-btn:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.12s;
+}
+#app #router-view.das-page .maddox-home .ms-btn svg {
+  width: 16.8px;
+  height: 16.8px;
+  transition: transform 0.45s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-btn:hover svg {
+  transform: translate(4px);
+}
+#app #router-view.das-page .maddox-home .ms-btn--ghost {
+  --bg: transparent;
+  --fg: var(--ms-ink);
+  --bd: var(--ms-line-strong);
+  box-shadow: none;
+}
+#app #router-view.das-page .maddox-home .ms-btn--ghost:before {
+  background: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-btn--ghost:hover {
+  --fg: #fbf8f2;
+  --bd: var(--ms-ink);
+  box-shadow: none;
+}
+#app #router-view.das-page .maddox-home .ms-btn--gold {
+  --bg: var(--ms-gold);
+  --fg: var(--ms-ink);
+  --bd: var(--ms-gold);
+}
+#app #router-view.das-page .maddox-home .ms-btn--gold:before {
+  background: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-btn--light {
+  --bg: transparent;
+  --fg: #fbf8f2;
+  --bd: rgba(251, 248, 242, 0.35);
+  box-shadow: none;
+}
+#app #router-view.das-page .maddox-home .ms-btn--light:before {
+  background: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-btn--light:hover {
+  --fg: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6.4px;
+  color: var(--ms-ink);
+  font-weight: 600;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition:
+    background-size 0.5s var(--ms-ease),
+    color 0.2s;
+  padding-bottom: 2px;
+}
+#app #router-view.das-page .maddox-home .ms-link:hover {
+  background-size: 100% 1px;
+}
+#app #router-view.das-page .maddox-home .ms-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.45s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-link:hover svg {
+  transform: translate(3px, -3px);
+}
+#app #router-view.das-page .maddox-home [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 0.9s var(--ms-ease),
+    transform 1.1s var(--ms-ease);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+#app #router-view.das-page .maddox-home [data-reveal="fade"] {
+  transform: none;
+}
+#app #router-view.das-page .maddox-home [data-reveal="left"] {
+  transform: translate3d(-32px, 0, 0);
+}
+#app #router-view.das-page .maddox-home [data-reveal="right"] {
+  transform: translate3d(32px, 0, 0);
+}
+#app #router-view.das-page .maddox-home [data-reveal="scale"] {
+  transform: scale(0.96);
+}
+#app #router-view.das-page .maddox-home [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+#app #router-view.das-page .maddox-home [data-reveal="mask"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s var(--ms-ease);
+  transition-delay: var(--d, 0ms);
+}
+#app #router-view.das-page .maddox-home [data-reveal="mask"].is-in {
+  clip-path: inset(0 0 0 0);
+}
+#app #router-view.das-page .maddox-home .ms-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+#app #router-view.das-page .maddox-home .ms-line > span {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0);
+  animation: ms-rise 1.15s var(--ms-ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+#app #router-view.das-page .maddox-home .ms-fade-up {
+  opacity: 0;
+  animation: ms-fade-up 1s var(--ms-ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes ms-rise {
+  to {
+    transform: translateZ(0);
+  }
+}
+#app #router-view.das-page .maddox-home .ms-nudge {
+  animation: ms-nudge 1s var(--ms-ease) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes ms-nudge {
+  0% {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes ms-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ms-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ms-float {
+  0%,
+  to {
+    transform: translateZ(0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+@keyframes ms-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes ms-pulse-dot {
+  0%,
+  to {
+    box-shadow: 0 0 #4f5f3c73;
+  }
+  50% {
+    box-shadow: 0 0 0 6px #4f5f3c00;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11.2px;
+  text-decoration: none;
+}
+#app #router-view.das-page .maddox-home .ms-brand svg {
+  transition: transform 0.8s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-brand:hover svg {
+  transform: rotate(-8deg) scale(1.06);
+}
+#app #router-view.das-page .maddox-home .ms-brand__name {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 21.6px;
+  letter-spacing: 0.12em;
+  color: var(--ms-olive);
+  line-height: 1;
+}
+#app #router-view.das-page .maddox-home .ms-brand__tag {
+  display: block;
+  margin-top: 4.8px;
+  font-size: 11.2px;
+  letter-spacing: 0.02em;
+  color: var(--ms-muted);
+}
+@container maddox (max-width: 379px) {
+  #app #router-view.das-page .maddox-home .ms-brand__tag {
+    display: none;
+  }
+  #app #router-view.das-page .maddox-home .ms-brand__name {
+    font-size: 17.6px;
+    letter-spacing: 0.1em;
+  }
+  #app #router-view.das-page .maddox-home .ms-brand {
+    gap: 8px;
+    min-width: 0;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-hero {
+  position: relative;
+  min-height: min(100svh, 980px);
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--ms-header-h) + 40px);
+  padding-bottom: clamp(48px, 6cqw, 80px);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      960px 640px at 85% 20%,
+      rgba(212, 165, 116, 0.16),
+      transparent 60%
+    ),
+    radial-gradient(
+      800px 576px at 5% 90%,
+      rgba(139, 157, 131, 0.2),
+      transparent 60%
+    ),
+    var(--ms-paper);
+}
+#app #router-view.das-page .maddox-home .ms-hero__grid {
+  display: grid;
+  gap: clamp(48px, 6cqw, 64px);
+  align-items: center;
+}
+@container maddox (min-width: 1024px) {
+  #app #router-view.das-page .maddox-home .ms-hero__grid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13.6px;
+}
+@container maddox (max-width: 520px) {
+  #app #router-view.das-page .maddox-home .ms-hero__ctas .ms-btn {
+    width: 100%;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-hero__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10.4px 22.4px;
+  font-size: 14.4px;
+  color: var(--ms-muted);
+}
+#app #router-view.das-page .maddox-home .ms-hero__proof b {
+  color: var(--ms-ink);
+  font-weight: 700;
+}
+#app #router-view.das-page .maddox-home .ms-stars {
+  color: #b8833f;
+  letter-spacing: 0.12em;
+  font-size: 15.2px;
+}
+#app #router-view.das-page .maddox-home .ms-branch {
+  position: absolute;
+  pointer-events: none;
+  color: var(--ms-sage);
+  opacity: 0.55;
+}
+#app #router-view.das-page .maddox-home .ms-branch path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: ms-draw 3.2s var(--ms-ease-soft) 0.6s forwards;
+}
+#app #router-view.das-page .maddox-home .ms-show {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 12.5;
+}
+#app #router-view.das-page .maddox-home .ms-browser {
+  position: absolute;
+  inset: 0 8% auto 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--ms-shadow-lg);
+  overflow: hidden;
+  border: 1px solid rgba(35, 41, 28, 0.08);
+  transform: translate3d(var(--px, 0), var(--py, 0), 0);
+  transition: transform 0.9s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  padding: 0 12px;
+  background: #f4f0e8;
+  border-bottom: 1px solid rgba(35, 41, 28, 0.06);
+}
+#app #router-view.das-page .maddox-home .ms-browser__dots {
+  display: flex;
+  gap: 6px;
+}
+#app #router-view.das-page .maddox-home .ms-browser__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d9cfbf;
+}
+#app #router-view.das-page .maddox-home .ms-browser__url {
+  flex: 1;
+  height: 20px;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  color: #6f6253;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#app #router-view.das-page .maddox-home .ms-browser__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: var(--ms-sand);
+  overflow: hidden;
+}
+#app #router-view.das-page .maddox-home .ms-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: top center;
+  object-position: top center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.9s var(--ms-ease-soft),
+    transform 1.6s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+#app #router-view.das-page .maddox-home .ms-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+  aspect-ratio: 9 / 19;
+  border-radius: 26px;
+  padding: 7px;
+  background: var(--ms-ink);
+  box-shadow: var(--ms-shadow-lg);
+  transform: translate3d(
+    calc(var(--px, 0) * -1.6),
+    calc(var(--py, 0) * -1.6),
+    0
+  );
+  transition: transform 0.9s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-phone__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--ms-sand);
+}
+#app #router-view.das-page .maddox-home .ms-phone__screen:before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  left: 50%;
+  width: 34%;
+  height: 12px;
+  transform: translate(-50%);
+  border-radius: 999px;
+  background: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-show__caption {
+  position: absolute;
+  left: 4%;
+  bottom: -20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9.6px;
+  padding: 9.6px 16px;
+  border-radius: 999px;
+  background: #fbf8f2eb;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--ms-shadow-md);
+  font-size: 13.12px;
+  color: var(--ms-ink);
+  font-weight: 600;
+  max-width: 78%;
+}
+#app #router-view.das-page .maddox-home .ms-show__caption small {
+  color: var(--ms-muted);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#app #router-view.das-page .maddox-home .ms-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ms-olive-2);
+  animation: ms-pulse-dot 2.4s infinite;
+}
+#app #router-view.das-page .maddox-home .ms-show__ticks {
+  position: absolute;
+  right: 9%;
+  top: -25.6px;
+  display: flex;
+  gap: 6px;
+}
+#app #router-view.das-page .maddox-home .ms-show__ticks button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+#app #router-view.das-page .maddox-home .ms-show__ticks button:before {
+  content: "";
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ms-line-strong);
+  transition:
+    background 0.3s,
+    width 0.4s var(--ms-ease);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-show__ticks
+  button[aria-current="true"]:before {
+  background: var(--ms-olive);
+  width: 22px;
+}
+#app #router-view.das-page .maddox-home .ms-facts {
+  border-block: 1px solid var(--ms-line);
+  background: var(--ms-cream);
+}
+#app #router-view.das-page .maddox-home .ms-facts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container maddox (min-width: 900px) {
+  #app #router-view.das-page .maddox-home .ms-facts__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+#app #router-view.das-page .maddox-home .ms-fact {
+  padding: 25.6px 16px;
+  text-align: center;
+  border-right: 1px solid var(--ms-line);
+}
+#app #router-view.das-page .maddox-home .ms-fact:last-child {
+  border-right: 0;
+}
+@container maddox (max-width: 899px) {
+  #app #router-view.das-page .maddox-home .ms-fact:nth-child(2) {
+    border-right: 0;
+  }
+  #app #router-view.das-page .maddox-home .ms-fact:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--ms-line);
+  }
+}
+#app #router-view.das-page .maddox-home .ms-fact b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6cqw, 32px);
+  font-weight: 500;
+  color: var(--ms-ink);
+  letter-spacing: -0.01em;
+}
+#app #router-view.das-page .maddox-home .ms-fact span {
+  font-size: 13.12px;
+  color: var(--ms-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+#app #router-view.das-page .maddox-home .ms-ba {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--ms-radius);
+  overflow: hidden;
+  box-shadow: var(--ms-shadow-lg);
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  touch-action: pan-y;
+  background: #fff;
+}
+#app #router-view.das-page .maddox-home .ms-ba__pane {
+  position: absolute;
+  inset: 0;
+}
+#app #router-view.das-page .maddox-home .ms-ba__after {
+  clip-path: inset(0 0 0 var(--pos, 50%));
+}
+#app #router-view.das-page .maddox-home .ms-ba__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos, 50%);
+  width: 2px;
+  margin-left: -1px;
+  background: #fbf8f2;
+  box-shadow: 0 0 0 1px #23291c14;
+  pointer-events: none;
+}
+#app #router-view.das-page .maddox-home .ms-ba__knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fbf8f2;
+  box-shadow: var(--ms-shadow-md);
+  display: grid;
+  place-items: center;
+  color: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-ba__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-ba__range:focus-visible
+  + .ms-ba__handle
+  .ms-ba__knob {
+  outline: 2px solid var(--ms-gold-ink);
+  outline-offset: 3px;
+}
+#app #router-view.das-page .maddox-home .ms-ba__tag {
+  position: absolute;
+  bottom: 16px;
+  padding: 5.6px 12px;
+  border-radius: 999px;
+  font-size: 11.2px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+#app #router-view.das-page .maddox-home .ms-old {
+  position: absolute;
+  inset: 0;
+  background: #e9e9e9;
+  font-family:
+    Times New Roman,
+    serif;
+  color: #333;
+  padding: 7%;
+}
+#app #router-view.das-page .maddox-home .ms-old__bar {
+  height: 9%;
+  background: #2b4a8b;
+  margin: -7% -7% 6%;
+  display: flex;
+  align-items: center;
+  padding: 0 7%;
+  color: #fff;
+  font-size: clamp(10.4px, 1.6cqw, 14.4px);
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+#app #router-view.das-page .maddox-home .ms-old__h {
+  font-size: clamp(16px, 3.2cqw, 28.8px);
+  font-weight: 700;
+  color: #1b2f6b;
+  text-decoration: underline;
+}
+#app #router-view.das-page .maddox-home .ms-old__p {
+  font-size: clamp(9.6px, 1.4cqw, 13.6px);
+  line-height: 1.35;
+  margin-top: 4%;
+  color: #555;
+}
+#app #router-view.das-page .maddox-home .ms-old__img {
+  margin-top: 5%;
+  height: 26%;
+  background: repeating-linear-gradient(
+    45deg,
+    #cfcfcf 0 10px,
+    #c4c4c4 10px 20px
+  );
+  border: 3px ridge #999;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  font-size: clamp(8.8px, 1.2cqw, 12px);
+  color: #777;
+}
+#app #router-view.das-page .maddox-home .ms-old__btn {
+  display: inline-block;
+  margin-top: 5%;
+  padding: 2% 4%;
+  background: linear-gradient(#f8f8f8, #d6d6d6);
+  border: 2px outset #bbb;
+  font-family: Arial, sans-serif;
+  font-size: clamp(9.6px, 1.3cqw, 12.8px);
+  color: #333;
+}
+#app #router-view.das-page .maddox-home .ms-old__counter {
+  position: absolute;
+  right: 7%;
+  bottom: 6%;
+  font-family:
+    Courier New,
+    monospace;
+  font-size: clamp(8.8px, 1.2cqw, 12px);
+  background: #000;
+  color: #0f0;
+  padding: 0.2em 0.5em;
+}
+#app #router-view.das-page .maddox-home .ms-new {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #fbf8f2, #f1ead9);
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+}
+#app #router-view.das-page .maddox-home .ms-new__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(8.8px, 1.2cqw, 12px);
+  color: var(--ms-muted);
+  font-weight: 600;
+}
+#app #router-view.das-page .maddox-home .ms-new__nav b {
+  font-family: var(--font-serif);
+  font-size: clamp(12.8px, 1.8cqw, 16.8px);
+  color: var(--ms-ink);
+  letter-spacing: 0.06em;
+}
+#app #router-view.das-page .maddox-home .ms-new__nav i {
+  font-style: normal;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: var(--ms-olive);
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-new__h {
+  margin-top: 9%;
+  font-family: var(--font-serif);
+  font-size: clamp(20.8px, 4.2cqw, 38.4px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ms-ink);
+  max-width: 80%;
+}
+#app #router-view.das-page .maddox-home .ms-new__h em {
+  color: var(--ms-gold-ink);
+}
+#app #router-view.das-page .maddox-home .ms-new__p {
+  margin-top: 4%;
+  font-size: clamp(9.6px, 1.35cqw, 13.12px);
+  color: var(--ms-muted);
+  max-width: 70%;
+  line-height: 1.5;
+}
+#app #router-view.das-page .maddox-home .ms-new__row {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+#app #router-view.das-page .maddox-home .ms-new__row span {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  background: linear-gradient(140deg, #c9d2bf, #8b9d83);
+}
+#app #router-view.das-page .maddox-home .ms-new__row span:nth-child(2) {
+  background: linear-gradient(140deg, #f3e4cf, #d4a574);
+}
+#app #router-view.das-page .maddox-home .ms-new__row span:nth-child(3) {
+  background: linear-gradient(140deg, #e6ebdf, #4f5f3c);
+}
+#app #router-view.das-page .maddox-home .ms-new__cta {
+  display: inline-flex;
+  margin-top: 5%;
+  padding: 0.55em 1.2em;
+  border-radius: 999px;
+  background: var(--ms-olive);
+  color: #fbf8f2;
+  font-size: clamp(8.8px, 1.25cqw, 12.48px);
+  font-weight: 700;
+  width: -moz-max-content;
+  width: max-content;
+}
+#app #router-view.das-page .maddox-home .ms-checks {
+  display: grid;
+  gap: 14.4px;
+  margin-top: 32px;
+}
+#app #router-view.das-page .maddox-home .ms-checks li {
+  display: grid;
+  grid-template-columns: 25.6px 1fr;
+  gap: 12px;
+  align-items: start;
+  color: var(--ms-text);
+  line-height: 1.6;
+}
+#app #router-view.das-page .maddox-home .ms-checks svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 3.2px;
+  color: var(--ms-olive-2);
+}
+#app #router-view.das-page .maddox-home .ms-services {
+  display: grid;
+  border-top: 1px solid var(--ms-line);
+}
+#app #router-view.das-page .maddox-home .ms-svc {
+  position: relative;
+  display: grid;
+  gap: 16px 40px;
+  padding: clamp(28px, 3.5cqw, 44px) 0;
+  border-bottom: 1px solid var(--ms-line);
+  text-decoration: none;
+  color: inherit;
+  isolation: isolate;
+}
+@container maddox (min-width: 900px) {
+  #app #router-view.das-page .maddox-home .ms-svc {
+    grid-template-columns: 80px 1.1fr 1.4fr 48px;
+    align-items: start;
+  }
+  #app #router-view.das-page .maddox-home .ms-svc:before {
+    inset: 0 -24px;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-svc:before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--ms-shadow-md);
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity 0.5s var(--ms-ease),
+    transform 0.6s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-svc:hover:before,
+#app #router-view.das-page .maddox-home .ms-svc:focus-visible:before {
+  opacity: 1;
+  transform: none;
+}
+#app #router-view.das-page .maddox-home .ms-svc__num {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18.4px;
+  color: var(--ms-gold-ink);
+  padding-top: 5.6px;
+}
+#app #router-view.das-page .maddox-home .ms-svc__title {
+  font-family: var(--font-serif);
+  font-size: clamp(25.6px, 2.8cqw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+  transition: transform 0.6s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-svc:hover .ms-svc__title {
+  transform: translate(6px);
+}
+#app #router-view.das-page .maddox-home .ms-svc__why {
+  margin-top: 12px;
+  color: var(--ms-muted);
+  line-height: 1.65;
+  max-width: 416px;
+}
+#app #router-view.das-page .maddox-home .ms-svc__list {
+  display: grid;
+  gap: 8.8px;
+}
+#app #router-view.das-page .maddox-home .ms-svc__list li {
+  display: flex;
+  gap: 11.2px;
+  align-items: baseline;
+  color: var(--ms-text);
+  line-height: 1.55;
+}
+#app #router-view.das-page .maddox-home .ms-svc__list li:before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ms-gold);
+  transform: translateY(-2px);
+}
+#app #router-view.das-page .maddox-home .ms-svc__arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--ms-line-strong);
+  display: grid;
+  place-items: center;
+  color: var(--ms-ink);
+  transition:
+    background-color 0.4s,
+    color 0.4s,
+    transform 0.6s var(--ms-ease),
+    border-color 0.4s;
+}
+#app #router-view.das-page .maddox-home .ms-svc:hover .ms-svc__arrow {
+  background: var(--ms-olive);
+  border-color: var(--ms-olive);
+  color: #fbf8f2;
+  transform: rotate(-45deg);
+}
+#app #router-view.das-page .maddox-home .ms-svc__arrow svg {
+  width: 17.6px;
+  height: 17.6px;
+}
+#app #router-view.das-page .maddox-home .ms-work {
+  display: grid;
+  gap: clamp(64px, 8cqw, 112px);
+}
+#app #router-view.das-page .maddox-home .ms-case {
+  display: grid;
+  gap: clamp(28px, 4cqw, 56px);
+  align-items: center;
+}
+@container maddox (min-width: 960px) {
+  #app #router-view.das-page .maddox-home .ms-case {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  #app #router-view.das-page .maddox-home .ms-case:nth-child(2n) {
+    grid-template-columns: 1fr 1.35fr;
+  }
+  #app
+    #router-view.das-page
+    .maddox-home
+    .ms-case:nth-child(2n)
+    .ms-case__media {
+    order: 2;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-case__media {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  border-radius: 18px;
+}
+#app #router-view.das-page .maddox-home .ms-case__frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--ms-shadow-lg);
+  border: 1px solid rgba(35, 41, 28, 0.08);
+  transition:
+    transform 0.8s var(--ms-ease),
+    box-shadow 0.8s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-case__media:hover .ms-case__frame {
+  transform: translateY(-6px);
+  box-shadow:
+    0 50px 90px -30px #23291c6b,
+    0 14px 28px -14px #23291c2e;
+}
+#app #router-view.das-page .maddox-home .ms-case__img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--ms-sand);
+}
+#app #router-view.das-page .maddox-home .ms-case__img img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: top center;
+  object-position: top center;
+  transition: transform 1.4s var(--ms-ease);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-case__media:hover
+  .ms-case__img
+  img {
+  transform: scale(1.035);
+}
+#app #router-view.das-page .maddox-home .ms-case__phone {
+  position: absolute;
+  right: -4%;
+  bottom: -10%;
+  width: 22%;
+  aspect-ratio: 9 / 19;
+  border-radius: 22px;
+  padding: 5px;
+  background: var(--ms-ink);
+  box-shadow: var(--ms-shadow-lg);
+  transition: transform 0.9s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-case:nth-child(2n) .ms-case__phone {
+  right: auto;
+  left: -4%;
+}
+#app #router-view.das-page .maddox-home .ms-case__media:hover .ms-case__phone {
+  transform: translateY(-14px) rotate(-2deg);
+}
+#app #router-view.das-page .maddox-home .ms-case__phone img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: top;
+  object-position: top;
+  border-radius: 17px;
+}
+#app #router-view.das-page .maddox-home .ms-case__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 17.6px;
+}
+#app #router-view.das-page .maddox-home .ms-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5.6px 12.8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ms-olive);
+  background: var(--ms-sage-soft);
+}
+#app #router-view.das-page .maddox-home .ms-chip--gold {
+  color: var(--ms-gold-ink);
+  background: var(--ms-gold-soft);
+}
+#app #router-view.das-page .maddox-home .ms-case__title {
+  font-family: var(--font-serif);
+  font-size: clamp(30.4px, 3.4cqw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-case__text {
+  margin-top: 16px;
+  color: var(--ms-text);
+  line-height: 1.75;
+  max-width: 480px;
+}
+#app #router-view.das-page .maddox-home .ms-case__built {
+  margin-top: 20px;
+  display: grid;
+  gap: 7.2px;
+  font-size: 14.88px;
+  color: var(--ms-muted);
+}
+#app #router-view.das-page .maddox-home .ms-case__built li {
+  display: flex;
+  gap: 9.6px;
+}
+#app #router-view.das-page .maddox-home .ms-case__built li:before {
+  content: "—";
+  color: var(--ms-gold-ink);
+}
+#app #router-view.das-page .maddox-home .ms-mini-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+#app #router-view.das-page .maddox-home .ms-mini {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+#app #router-view.das-page .maddox-home .ms-mini .ms-case__frame {
+  border-radius: 14px;
+}
+#app #router-view.das-page .maddox-home .ms-mini__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+}
+#app #router-view.das-page .maddox-home .ms-mini__body b {
+  font-family: var(--font-serif);
+  font-size: 21.6px;
+  font-weight: 600;
+  color: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-mini__body span {
+  display: block;
+  font-size: 13.6px;
+  color: var(--ms-muted);
+  margin-top: 2.4px;
+}
+#app #router-view.das-page .maddox-home .ms-cursor {
+  position: fixed;
+  z-index: 70;
+  top: 0;
+  left: 0;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  border-radius: 50%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: var(--ms-olive);
+  color: #fbf8f2;
+  font-size: 11.52px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: translate3d(var(--cx, -200px), var(--cy, -200px), 0) scale(0);
+  transition:
+    transform 0.35s var(--ms-ease),
+    opacity 0.3s;
+  opacity: 0;
+}
+#app #router-view.das-page .maddox-home .ms-cursor.is-on {
+  opacity: 1;
+  transform: translate3d(var(--cx), var(--cy), 0) scale(1);
+}
+#app #router-view.das-page .maddox-home .ms-dark {
+  background: var(--ms-ink);
+  color: #e9e3d6;
+}
+#app #router-view.das-page .maddox-home .ms-dark .ms-h2,
+#app #router-view.das-page .maddox-home .ms-dark .ms-h3 {
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-dark .ms-eyebrow {
+  color: var(--ms-gold);
+}
+#app #router-view.das-page .maddox-home .ms-dark .ms-lead,
+#app #router-view.das-page .maddox-home .ms-dark .ms-body {
+  color: #cfc6b5;
+}
+#app #router-view.das-page .maddox-home .ms-steps {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin-top: 56px;
+}
+#app #router-view.das-page .maddox-home .ms-steps__rail {
+  position: absolute;
+  left: 23.2px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: #e9e3d626;
+}
+#app #router-view.das-page .maddox-home .ms-steps__rail i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100%;
+  background: linear-gradient(var(--ms-gold), var(--ms-sage));
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+#app #router-view.das-page .maddox-home .ms-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 24px;
+  padding: 25.6px 0;
+}
+#app #router-view.das-page .maddox-home .ms-step .ms-step__title {
+  color: #9b9585;
+  transition: color 0.6s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-step.is-on .ms-step__title {
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-step__dot {
+  position: relative;
+  z-index: 1;
+  width: 46.4px;
+  height: 46.4px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(233, 227, 214, 0.25);
+  background: var(--ms-ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ms-gold);
+  transition:
+    background-color 0.5s,
+    color 0.5s,
+    border-color 0.5s;
+}
+#app #router-view.das-page .maddox-home .ms-step.is-on .ms-step__dot {
+  background: var(--ms-gold);
+  border-color: var(--ms-gold);
+  color: var(--ms-ink);
+}
+@container maddox (min-width: 900px) {
+  #app #router-view.das-page .maddox-home .ms-step {
+    grid-template-columns: 48px 224px 1fr;
+    align-items: baseline;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-step__title {
+  font-family: var(--font-serif);
+  font-size: clamp(25.6px, 2.6cqw, 33.6px);
+  line-height: 1.1;
+}
+#app #router-view.das-page .maddox-home .ms-step__text {
+  color: #cfc6b5;
+  line-height: 1.7;
+  max-width: 544px;
+}
+#app #router-view.das-page .maddox-home .ms-quote {
+  position: relative;
+}
+#app #router-view.das-page .maddox-home .ms-quote__mark {
+  font-family: var(--font-serif);
+  font-size: 144px;
+  line-height: 0.6;
+  color: var(--ms-gold);
+  opacity: 0.55;
+  height: 56px;
+  display: block;
+}
+#app #router-view.das-page .maddox-home .ms-quote__text {
+  font-family: var(--font-serif);
+  font-size: clamp(25.6px, 3.4cqw, 41.6px);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ms-ink);
+  min-height: 6.5em;
+}
+@container maddox (min-width: 900px) {
+  #app #router-view.das-page .maddox-home .ms-quote__text {
+    min-height: 4.2em;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-quote__text.is-swap {
+  animation: ms-fade-up 0.8s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-quote__who {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+#app #router-view.das-page .maddox-home .ms-quote__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ms-sage-soft);
+  color: var(--ms-olive);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+#app #router-view.das-page .maddox-home .ms-quote__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 36px;
+}
+#app #router-view.das-page .maddox-home .ms-quote__tab {
+  padding: 9.6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ms-line-strong);
+  background: transparent;
+  font-size: 14.08px;
+  font-weight: 600;
+  color: var(--ms-brown);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+#app #router-view.das-page .maddox-home .ms-quote__tab[aria-selected="true"] {
+  background: var(--ms-olive);
+  border-color: var(--ms-olive);
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-mission {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(24px, 3cqw, 36px);
+  background: var(--ms-olive);
+  color: #efe9dc;
+  padding: clamp(48px, 8cqw, 104px) clamp(24px, 6cqw, 80px);
+  isolation: isolate;
+}
+#app #router-view.das-page .maddox-home .ms-mission:after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -40% auto;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 165, 116, 0.22),
+    transparent 65%
+  );
+  z-index: -1;
+}
+#app #router-view.das-page .maddox-home .ms-mission .ms-h2 {
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-mission .ms-eyebrow {
+  color: var(--ms-gold);
+}
+#app #router-view.das-page .maddox-home .ms-mission__verse {
+  margin-top: 32px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18.4px, 2cqw, 23.2px);
+  color: #f0d9b8;
+  line-height: 1.5;
+  max-width: 608px;
+}
+#app #router-view.das-page .maddox-home .ms-mission__verse cite {
+  display: block;
+  margin-top: 9.6px;
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-size: 12.8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #cdbf9f;
+}
+#app #router-view.das-page .maddox-home .ms-values {
+  display: grid;
+  gap: 1px;
+  margin-top: 48px;
+  background: #efe9dc24;
+  border-radius: 18px;
+  overflow: hidden;
+}
+@container maddox (min-width: 720px) {
+  #app #router-view.das-page .maddox-home .ms-values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@container maddox (min-width: 1080px) {
+  #app #router-view.das-page .maddox-home .ms-values {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+#app #router-view.das-page .maddox-home .ms-value {
+  background: var(--ms-olive);
+  padding: 28px 24px;
+  transition: background-color 0.4s;
+}
+#app #router-view.das-page .maddox-home .ms-value:hover {
+  background: #45543a;
+}
+#app #router-view.das-page .maddox-home .ms-value h3 {
+  font-family: var(--font-serif);
+  font-size: 20.8px;
+  color: #fbf8f2;
+  margin-bottom: 9.6px;
+}
+#app #router-view.das-page .maddox-home .ms-value p {
+  font-size: 15.2px;
+  line-height: 1.7;
+  color: #d6cfbf;
+}
+#app #router-view.das-page .maddox-home .ms-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9.6px;
+}
+#app #router-view.das-page .maddox-home .ms-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 9.6px;
+  padding: 11.2px 17.6px;
+  border-radius: 999px;
+  border: 1px solid var(--ms-line-strong);
+  background: #fff;
+  text-decoration: none;
+  color: var(--ms-ink);
+  font-weight: 600;
+  font-size: 15.2px;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.4s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-city small {
+  font-weight: 500;
+  color: var(--ms-muted);
+  font-size: 12.8px;
+  transition: color 0.3s;
+}
+#app #router-view.das-page .maddox-home .ms-city:hover {
+  background: var(--ms-olive);
+  border-color: var(--ms-olive);
+  color: #fbf8f2;
+  transform: translateY(-2px);
+}
+#app #router-view.das-page .maddox-home .ms-city:hover small {
+  color: #d6cfbf;
+}
+#app #router-view.das-page .maddox-home .ms-article p + p {
+  margin-top: 20px;
+}
+#app #router-view.das-page .maddox-home .ms-article p {
+  font-size: 16.8px;
+  line-height: 1.85;
+  color: var(--ms-text);
+}
+#app #router-view.das-page .maddox-home .ms-article p:first-child:first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 67.2px;
+  line-height: 0.85;
+  padding: 5.6px 9.6px 0 0;
+  color: var(--ms-olive);
+}
+#app #router-view.das-page .maddox-home .ms-pull {
+  border-left: 2px solid var(--ms-gold);
+  padding: 4px 0 4px 24px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(21.6px, 2.4cqw, 28px);
+  line-height: 1.35;
+  color: var(--ms-ink);
+}
+#app #router-view.das-page .maddox-home .ms-faq {
+  border-top: 1px solid var(--ms-line);
+}
+#app #router-view.das-page .maddox-home .ms-faq details {
+  border-bottom: 1px solid var(--ms-line);
+}
+#app #router-view.das-page .maddox-home .ms-faq summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: clamp(19.2px, 2cqw, 23.2px);
+  color: var(--ms-ink);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-faq
+  summary::-webkit-details-marker {
+  display: none;
+}
+#app #router-view.das-page .maddox-home .ms-faq summary:hover {
+  color: var(--ms-olive-2);
+}
+#app #router-view.das-page .maddox-home .ms-faq__icon {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--ms-line-strong);
+  transition:
+    background-color 0.35s,
+    border-color 0.35s,
+    transform 0.5s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-faq__icon:before,
+#app #router-view.das-page .maddox-home .ms-faq__icon:after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  margin: -0.75px 0 0 -6px;
+  background: var(--ms-ink);
+  transition:
+    transform 0.5s var(--ms-ease),
+    background-color 0.3s;
+}
+#app #router-view.das-page .maddox-home .ms-faq__icon:after {
+  transform: rotate(90deg);
+}
+#app #router-view.das-page .maddox-home .ms-faq details[open] .ms-faq__icon {
+  background: var(--ms-olive);
+  border-color: var(--ms-olive);
+  transform: rotate(180deg);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-faq
+  details[open]
+  .ms-faq__icon:before,
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-faq
+  details[open]
+  .ms-faq__icon:after {
+  background: #fbf8f2;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-faq
+  details[open]
+  .ms-faq__icon:after {
+  transform: rotate(0);
+}
+#app #router-view.das-page .maddox-home .ms-faq__a {
+  padding: 0 56px 25.6px 0;
+  color: var(--ms-text);
+  line-height: 1.75;
+}
+#app #router-view.das-page .maddox-home .ms-faq details[open] .ms-faq__a {
+  animation: ms-fade-up 0.6s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home .ms-footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--ms-olive);
+  color: #e5dfd1;
+  isolation: isolate;
+}
+#app #router-view.das-page .maddox-home .ms-footer a {
+  color: #e5dfd1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+#app #router-view.das-page .maddox-home .ms-footer a:hover {
+  color: #fbf8f2;
+}
+@keyframes ms-route-in {
+  0% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ms-loader {
+  0% {
+    transform: translate(-100%);
+  }
+  to {
+    transform: translate(260%);
+  }
+}
+#app #router-view.das-page .maddox-home .ms-phero .ms-lead {
+  margin-top: 24px;
+}
+@container maddox (max-width: 640px) {
+  #app #router-view.das-page .maddox-home .ms-case__phone {
+    width: 26%;
+    right: -2%;
+    bottom: -8%;
+    border-radius: 18px;
+    padding: 4px;
+  }
+  #app #router-view.das-page .maddox-home .ms-case__phone img {
+    border-radius: 14px;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-steps > ol {
+  display: grid;
+}
+@keyframes ms-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@container maddox (min-width: 960px) {
+  #app #router-view.das-page .maddox-home .ms-split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app #router-view.das-page .maddox-home [data-reveal],
+  #app #router-view.das-page .maddox-home [data-reveal="mask"] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  #app #router-view.das-page .maddox-home .ms-line > span,
+  #app #router-view.das-page .maddox-home .ms-fade-up,
+  #app #router-view.das-page .maddox-home .ms-nudge {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  #app #router-view.das-page .maddox-home .ms-branch path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  #app #router-view.das-page .maddox-home .ms-shot {
+    transition: none;
+  }
+  #app #router-view.das-page .maddox-home .ms-live-dot {
+    animation: none;
+  }
+  #app #router-view.das-page .maddox-home .ms-browser,
+  #app #router-view.das-page .maddox-home .ms-phone {
+    transform: none !important;
+  }
+  #app #router-view.das-page .maddox-home .ms-cursor {
+    display: none;
+  }
+}
+@keyframes ms-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+#app #router-view.das-page .maddox-home [data-reveal] {
+  will-change: auto;
+}
+@container maddox (max-width: 899px) {
+  #app #router-view.das-page .maddox-home .ms-step__title,
+  #app #router-view.das-page .maddox-home .ms-step__text {
+    grid-column: 2;
+  }
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-page
+  > section:not(:first-of-type):not(#work):not(.ms-hero):not(.ms-phero):not(
+    .ms-cs-hero
+  ):not(.ms-read),
+#app #router-view.das-page .maddox-home .ms-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-shell
+  .ms-hero
+  :is(.ms-line > span, .ms-nudge, .ms-show) {
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-shell
+  .ms-hero:not([data-shell])
+  .ms-fade-up {
+  animation-delay: calc(var(--d, 0ms) - var(--shell-t, 0ms));
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal]
+  :is(.ms-h2, .ms-spot__title, .ms-ctaband__title, .ms-work-card__title) {
+  clip-path: inset(100% -0.6em -0.35em -0.6em);
+  translate: 0 0.45em;
+  transition:
+    clip-path 1.05s var(--ms-ease) calc(var(--d, 0ms) + 60ms),
+    translate 1.05s var(--ms-ease) calc(var(--d, 0ms) + 60ms);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal].is-in
+  :is(.ms-h2, .ms-spot__title, .ms-ctaband__title, .ms-work-card__title) {
+  clip-path: inset(-0.25em -0.6em -0.35em -0.6em);
+  translate: 0 0;
+}
+#app #router-view.das-page .maddox-home [data-reveal] .ms-eyebrow:before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ms-ease) calc(var(--d, 0ms) + 0.12s);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal]
+  .ms-eyebrow--center:after {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.9s var(--ms-ease) calc(var(--d, 0ms) + 0.12s);
+}
+#app #router-view.das-page .maddox-home [data-reveal].is-in .ms-eyebrow:before,
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal].is-in
+  .ms-eyebrow--center:after {
+  transform: none;
+}
+#app #router-view.das-page .maddox-home [data-reveal] > .ms-lead {
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 0.9s var(--ms-ease) calc(var(--d, 0ms) + 0.2s),
+    translate 1s var(--ms-ease) calc(var(--d, 0ms) + 0.2s);
+}
+#app #router-view.das-page .maddox-home [data-reveal].is-in > .ms-lead {
+  opacity: 1;
+  translate: 0 0;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal]
+  :is(.ms-case__img, .ms-scrollsite__screen) {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.25s var(--ms-ease) calc(var(--d, 0ms) + 0.14s);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal].is-in
+  :is(.ms-case__img, .ms-scrollsite__screen) {
+  clip-path: inset(0 0 0 0);
+}
+#app #router-view.das-page .maddox-home [data-reveal] .ms-case__img img {
+  scale: 1.06;
+  transition:
+    scale 1.7s var(--ms-ease) calc(var(--d, 0ms) + 0.14s),
+    transform 1.4s var(--ms-ease);
+}
+#app #router-view.das-page .maddox-home [data-reveal] .ms-scrollsite__img {
+  scale: 1.06;
+  transform-origin: top center;
+  transition:
+    scale 1.7s var(--ms-ease) calc(var(--d, 0ms) + 0.14s),
+    transform 0.18s linear;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal].is-in
+  :is(.ms-case__img img, .ms-scrollsite__img) {
+  scale: 1;
+}
+#app #router-view.das-page .maddox-home [data-reveal="frame"] {
+  opacity: 1;
+  transform: none;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal="frame"]
+  > .ms-case__frame {
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity 0.9s var(--ms-ease) var(--d, 0ms),
+    translate 1.2s var(--ms-ease) var(--d, 0ms),
+    transform 0.8s var(--ms-ease),
+    box-shadow 0.8s var(--ms-ease);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal="frame"].is-in
+  > .ms-case__frame {
+  opacity: 1;
+  translate: 0 0;
+}
+#app #router-view.das-page .maddox-home [data-reveal="frame"] .ms-case__phone {
+  opacity: 0;
+  scale: 0.9;
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.9s var(--ms-ease) calc(var(--d, 0ms) + 0.38s),
+    scale 1.2s var(--ms-ease) calc(var(--d, 0ms) + 0.38s),
+    transform 0.9s var(--ms-ease);
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  [data-reveal="frame"].is-in
+  .ms-case__phone {
+  opacity: 1;
+  scale: 1;
+}
+#app #router-view.das-page .maddox-home .ms-btn:focus-visible {
+  outline: 2px solid var(--ms-gold-ink);
+  outline-offset: 3px;
+}
+#app #router-view.das-page .maddox-home .ms-link:focus-visible {
+  outline: 2px solid var(--ms-gold-ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+#app #router-view.das-page .maddox-home .ms-link--light {
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-link--light:hover {
+  color: var(--ms-gold);
+}
+#app #router-view.das-page .maddox-home .ms-chip--dark {
+  color: #efe6d4;
+  background: #fbf8f21a;
+  box-shadow: inset 0 0 0 1px #fbf8f224;
+}
+#app #router-view.das-page .maddox-home .ms-cursor {
+  width: 104px;
+  height: 104px;
+  margin: -52px 0 0 -52px;
+  padding: 0 14px;
+  text-align: center;
+  line-height: 1.25;
+  font-size: 10.56px;
+  box-shadow: 0 18px 40px -16px #23291c8c;
+}
+#app #router-view.das-page .maddox-home .ms-spot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: clamp(44px, 5cqw, 64px);
+  align-items: center;
+  border-radius: clamp(24px, 3cqw, 36px);
+  background: var(--ms-ink);
+  color: #e9e3d6;
+  padding: clamp(32px, 5cqw, 72px) clamp(20px, 4.5cqw, 72px)
+    clamp(48px, 6cqw, 80px);
+  box-shadow: 0 60px 120px -60px #23291c8c;
+}
+@container maddox (min-width: 1000px) {
+  #app #router-view.das-page .maddox-home .ms-spot {
+    grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  }
+}
+#app #router-view.das-page .maddox-home .ms-spot.ms-grain:before {
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+}
+#app #router-view.das-page .maddox-home .ms-spot__glow {
+  position: absolute;
+  z-index: -1;
+  right: -18%;
+  top: -38%;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(179, 32, 42, 0.42) 0%,
+    rgba(212, 165, 116, 0.12) 42%,
+    transparent 68%
+  );
+}
+#app #router-view.das-page .maddox-home .ms-spot:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -12%;
+  bottom: -45%;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(139, 157, 131, 0.16),
+    transparent 65%
+  );
+}
+#app #router-view.das-page .maddox-home .ms-spot__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 11.2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ms-gold);
+}
+#app #router-view.das-page .maddox-home .ms-spot__kicker:before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+#app #router-view.das-page .maddox-home .ms-spot__new {
+  padding: 4.48px 9.6px;
+  border-radius: 999px;
+  background: #b3202a;
+  color: #fff6ec;
+  font-size: 10.56px;
+  letter-spacing: 0.16em;
+}
+#app #router-view.das-page .maddox-home .ms-spot__title {
+  margin-top: 17.6px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(36.8px, 3.9cqw, 54.4px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: #fbf8f2;
+}
+#app #router-view.das-page .maddox-home .ms-spot__title em {
+  display: block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ms-gold);
+}
+@container maddox (min-width: 480px) {
+  #app #router-view.das-page .maddox-home .ms-spot__title em {
+    white-space: nowrap;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-spot__tag {
+  margin-top: 17.6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18.4px, 1.8cqw, 22.4px);
+  line-height: 1.4;
+  color: #f0d9b8;
+  max-width: 416px;
+}
+#app #router-view.das-page .maddox-home .ms-spot .ms-case__meta {
+  margin: 24px 0 0;
+}
+#app #router-view.das-page .maddox-home .ms-spot__text {
+  margin-top: 20px;
+  color: #cfc6b5;
+  line-height: 1.75;
+  max-width: 480px;
+}
+#app #router-view.das-page .maddox-home .ms-spot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 25.6px;
+  margin-top: 32px;
+}
+@container maddox (max-width: 520px) {
+  #app #router-view.das-page .maddox-home .ms-spot__actions .ms-btn {
+    width: 100%;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-spot__stage {
+  position: relative;
+  display: block;
+  padding: 0 7% 9% 0;
+  text-decoration: none;
+}
+@container maddox (max-width: 999px) {
+  #app #router-view.das-page .maddox-home .ms-spot__stage {
+    order: -1;
+  }
+}
+#app #router-view.das-page .maddox-home .ms-spot__stage .ms-case__frame {
+  box-shadow:
+    0 50px 100px -40px #000000b3,
+    0 0 0 1px #fbf8f20f;
+  border-color: #fbf8f214;
+}
+#app #router-view.das-page .maddox-home .ms-spot__stage:hover .ms-case__frame {
+  transform: translateY(-6px);
+  box-shadow:
+    0 60px 110px -40px #000000bf,
+    0 0 0 1px #fbf8f21a;
+}
+#app
+  #router-view.das-page
+  .maddox-home
+  .ms-spot__stage:hover
+  .ms-case__img
+  img {
+  transform: scale(1.035);
+}
+#app #router-view.das-page .maddox-home .ms-spot__phone {
+  right: 0;
+  bottom: 0;
+  width: 25%;
+  border-radius: clamp(16px, 2.4cqw, 26px);
+  padding: clamp(4px, 0.5cqw, 6px);
+  background: #0f120c;
+  box-shadow:
+    0 40px 70px -30px #000c,
+    0 0 0 1px #fbf8f21a;
+}
+#app #router-view.das-page .maddox-home .ms-spot__phone img {
+  border-radius: clamp(12px, 1.9cqw, 21px);
+}
+#app #router-view.das-page .maddox-home .ms-spot__stage:hover .ms-spot__phone {
+  transform: translateY(-14px) rotate(-2deg);
+}
+#app #router-view.das-page .maddox-home .ms-spot .ms-scrollsite__screen {
+  background: #2b2f26;
+}
+#app #router-view.das-page .maddox-home .ms-spot .ms-browser__bar {
+  background: #f1ece2;
+}
+#app #router-view.das-page .maddox-home .ms-cs-hero .ms-lead {
+  max-width: 480px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #app
+    #router-view.das-page
+    .maddox-home
+    [data-reveal]
+    :is(
+      .ms-h2,
+      .ms-spot__title,
+      .ms-ctaband__title,
+      .ms-work-card__title,
+      .ms-case__img,
+      .ms-scrollsite__screen
+    ) {
+    clip-path: none !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  #app #router-view.das-page .maddox-home [data-reveal] > .ms-lead,
+  #app
+    #router-view.das-page
+    .maddox-home
+    [data-reveal="frame"]
+    > .ms-case__frame,
+  #app
+    #router-view.das-page
+    .maddox-home
+    [data-reveal="frame"]
+    .ms-case__phone {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    transition: none !important;
+  }
+  #app #router-view.das-page .maddox-home [data-reveal] .ms-eyebrow:before,
+  #app
+    #router-view.das-page
+    .maddox-home
+    [data-reveal]
+    .ms-eyebrow--center:after {
+    transform: none !important;
+    transition: none !important;
+  }
+  #app
+    #router-view.das-page
+    .maddox-home
+    [data-reveal]
+    :is(.ms-case__img img, .ms-scrollsite__img) {
+    scale: none !important;
+  }
+}
+#app #router-view.das-page .maddox-home .\[\&\>\.sr-only\]\:w-auto > .sr-only {
+  width: auto;
+}
+
+#app #router-view.das-page .maddox-home {
+  --ms-header-h: 0px;
+}
+
+#app #router-view.das-page .maddox-home .ms-footer__intro {
+  padding-block: 56px;
+}
