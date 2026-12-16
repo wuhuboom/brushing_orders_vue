@@ -65,7 +65,7 @@
           <div class="nsg-h5-profile-identity__copy">
             <div class="nsg-h5-profile-name">
               <strong>{{ displayName }}</strong>
-              <NsgVipBadge :label="levelName" />
+              <NsgVipBadge v-if="false" :label="levelName" />
             </div>
             <div class="nsg-h5-profile-invite">
               {{ $t("das.dmk.invitationCode") }}:
